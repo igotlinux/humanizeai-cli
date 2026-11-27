@@ -1,0 +1,8 @@
+"""Enable ``python -m humanizeai_cli`` execution."""
+
+from __future__ import annotations
+
+from .cli import run
+
+if __name__ == "__main__":
+    run()

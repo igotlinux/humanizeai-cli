@@ -21,7 +21,7 @@ Requires **Python 3.9+**.
 
 ```bash
 # Clone the repository
-git clone https://github.com/<your-username>/humanizeai-cli.git
+git clone https://github.com/igotlinux/humanizeai-cli.git
 cd humanizeai-cli
 
 # Install into a virtual environment (recommended)

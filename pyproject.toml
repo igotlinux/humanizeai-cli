@@ -26,10 +26,16 @@ classifiers = [
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Text Processing",
   "Topic :: Utilities",
 ]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/igotlinux/humanizeai-cli"
+Repository = "https://github.com/igotlinux/humanizeai-cli"
+Issues = "https://github.com/igotlinux/humanizeai-cli/issues"
 
 [project.scripts]
 humanizeai = "humanizeai_cli.cli:run"

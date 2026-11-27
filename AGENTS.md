@@ -26,9 +26,10 @@ manual step.
 A token stays valid for roughly 30 minutes and is cached locally after first use.
 
 1. First run of a session: start the CLI with `--wait-token`.
-2. Tell the human: *"On humanizeai.pro click Humanize AI once, then right-click the
-   `/api/process` row in DevTools > Network and choose Copy > Copy as cURL."*
-3. The CLI reads it from the clipboard automatically and continues.
+2. Tell the human: *"Open `humanizeai.pro`, open DevTools > Network (filter by `process`),
+   paste any short test sentence into the box, click **Humanize AI**, wait for the
+   `POST /api/process` row (status 200), then right-click it and choose **Copy > Copy as cURL**."*
+3. The CLI reads both the cookie and token from the clipboard automatically and continues.
 4. Every subsequent run reuses the cached token until it expires.
 
 Never attempt to obtain a token programmatically with a headless browser, a scraper,

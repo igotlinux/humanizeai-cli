@@ -100,9 +100,10 @@ def wait_for_clipboard_token(
 ) -> str:
     """Poll the clipboard until a usable Turnstile token appears or ``seconds`` elapse."""
     log(f"Waiting up to {int(seconds)}s for a turnstile token on your clipboard.")
-    log("  1. Open DevTools (Cmd-Opt-I) and switch to the Network tab")
-    log("  2. On humanizeai.pro click 'Humanize AI' once")
-    log("  3. Right-click the /api/process row > Copy > Copy as cURL")
+    log("  1. Open https://www.humanizeai.pro and open DevTools (Cmd-Opt-I / Ctrl-Shift-I) -> Network tab")
+    log("  2. Filter Network by 'process' (or Fetch/XHR)")
+    log("  3. Paste any short test sentence into the site's text box and click 'Humanize AI'")
+    log("  4. Right-click the POST /api/process row (status 200) > Copy > Copy as cURL")
     log("I pick it up automatically. Ctrl-C cancels.")
 
     started = time.time()
@@ -157,8 +158,9 @@ def wait_for_clipboard_token(
 def prompt_for_token(session: Session, log: Callable[[str], None]) -> str:
     """Interactively prompt the user to paste a cURL command or read the clipboard."""
     log("I need a fresh Cloudflare token.")
-    log("  1. DevTools > Network tab, then click 'Humanize AI' on the site")
-    log("  2. Right-click the /api/process row > Copy > Copy as cURL")
+    log("  1. Open https://www.humanizeai.pro -> DevTools > Network tab (filter by 'process')")
+    log("  2. Paste any short test sentence into the box and click 'Humanize AI'")
+    log("  3. Right-click the POST /api/process row (status 200) > Copy > Copy as cURL")
     typed = input("Paste the cURL (or token), or press Enter to read the clipboard: ").strip()
     blob = typed or _read_clipboard()
     if not blob:

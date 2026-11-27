@@ -1,19 +1,19 @@
 # humanizeai-cli
 
-A zero-dependency Python CLI and library for rewriting text through the [`humanizeai.pro`](https://www.humanizeai.pro) web endpoint (`POST /api/process`).
+A zero-dependency Python CLI and library for text rewriting via the [`humanizeai.pro`](https://www.humanizeai.pro) web endpoint (`POST /api/process`).
 
-> **Note:** This client talks to the web app endpoint rather than the paid public API (`api.humanizeai.pro/v1`). It **never** attempts to bypass or solve Cloudflare Turnstile — instead, it makes handing off a real browser session cookie and Turnstile token from your own browser fast and repeatable.
+> **Note:** This client interacts with the web application's endpoint, not the paid public API (`api.humanizeai.pro/v1`). It does not try to work around or crack Cloudflare Turnstile in any way — instead, it lets you transfer your own browser's session cookie and Turnstile token quickly and repeatedly.
 
 ## Features
 
-- **Zero runtime dependencies** — uses only the Python 3.9+ standard library (`urllib`, `sqlite3`, `argparse`, `dataclasses`).
-- **Automatic document chunking** — splits long inputs along paragraph and sentence boundaries (`--max-words 180` by default) to stay within the endpoint's ~200-word per-request output limit and reassembles them seamlessly.
-- **Painless browser handoff** —
-  - Reads existing `humanizeai.pro` cookies locally from Chrome, Chromium, Brave, Edge, Arc, Vivaldi, or Firefox (never transmitted elsewhere).
-  - Parses Chrome/Firefox DevTools **Copy as cURL** dumps (`--from-curl`).
+- **Zero runtime dependencies** — uses the Python 3.9+ standard library only (`urllib`, `sqlite3`, `argparse`, `dataclasses`).
+- **Automatic document chunking** — breaks up long texts on paragraph and sentence boundaries (`--max-words 180` by default) to stay within the endpoint's ~200-word per-request limit and stitches them back together.
+- **Simple browser handoff** —
+  - Reads existing `humanizeai.pro` cookies locally from Chrome, Chromium, Brave, Edge, Arc, Vivaldi, or Firefox without sending them anywhere.
+  - Parses Chrome and Firefox DevTools **Copy as cURL** dumps (`--from-curl`).
   - Watches your clipboard (`--wait-token`) and caches valid tokens locally (`~/.humanizeai/session.json`, `0600` permissions) for 30 minutes (`--token-ttl 1800`).
-- **Unix-friendly CLI** — accepts inline text, `stdin`, single files (`-i`/`-o`), or batch mode (`-i ... --outdir`), keeping `stdout` strictly clean for humanized text and logging progress to `stderr`.
-- **Agent-ready** — includes an [`AGENTS.md`](AGENTS.md) operating guide with strict exit codes and non-destructive output rules.
+- **Unix-style CLI** — takes inline text, `stdin`, single files (`-i`/`-o`), or batch mode (`-i ... --outdir`), keeping `stdout` clean for rewritten text and logging progress to `stderr`.
+- **Agent-ready** — includes operating instructions in [`AGENTS.md`](AGENTS.md) with clear exit codes and a non-destructive output policy.
 
 ## Installation
 
@@ -40,7 +40,7 @@ PYTHONPATH=src python3 -m humanizeai_cli --help
 
 ### 1. First run of a session (supply a Turnstile token once)
 
-Visit [`humanizeai.pro`](https://www.humanizeai.pro) once in your browser so cookies exist, then run:
+Go to [`humanizeai.pro`](https://www.humanizeai.pro) once in your browser to make sure cookies exist, then run:
 
 ```bash
 humanizeai --wait-token -i examples/sample.txt -o sample.human.txt
@@ -48,12 +48,12 @@ humanizeai --wait-token -i examples/sample.txt -o sample.human.txt
 
 While it waits:
 1. Open browser DevTools (`Cmd+Opt+I` / `Ctrl+Shift+I`) on the **Network** tab.
-2. Click **Humanize AI** once on `humanizeai.pro`.
+2. Click **Humanize AI** once at `humanizeai.pro`.
 3. Right-click the `/api/process` request → **Copy** → **Copy as cURL**.
 
-`humanizeai` automatically detects the cURL/token on your clipboard, caches it for 30 minutes, and processes your file.
+It automatically picks up the cURL or token from your clipboard, caches it for 30 minutes, and processes your file.
 
-Alternatively, pipe a copied cURL request directly:
+You can also pipe a copied cURL request directly:
 
 ```bash
 pbpaste | humanizeai --from-curl - -i examples/sample.txt -o sample.human.txt
@@ -182,7 +182,7 @@ humanizeai-cli/
 
 ## Running Tests
 
-The test suite uses only Python's built-in `unittest` module and a local stub HTTP server — no network access or external packages are required:
+The test suite uses Python's built-in `unittest` module and a local stub HTTP server, without accessing any network or installing external packages:
 
 ```bash
 python3 -m unittest -v
@@ -200,7 +200,7 @@ python3 -m unittest -v
 
 ## Disclaimer
 
-This project is an unofficial client and is not affiliated with or endorsed by `humanizeai.pro`. Please respect the service's terms of use and rate limits. Do not use it to process code blocks, JSON, or LaTeX markup, as non-prose syntax will be rewritten.
+This software is not an official client and is not associated with or endorsed by `humanizeai.pro` in any way. Follow the service's terms of use and rate limits. Do not use it to process code, JSON, or LaTeX blocks, since non-prose syntax will be rewritten.
 
 ## License
 
